@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Тихие кварталы — тест выбора квартир</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="flats.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="42" height="39" fill="currentColor" aria-hidden="true">
+        <path d="M1 36V12l10-6v30zm14 0V7l10-6v35zm14 0V20l10-6v22z"/>
+        <circle cx="34.5" cy="6.5" r="4.5" fill="#ffca48"/>
+      </svg>
+      тихие кварталы
+    </div>
+    <nav aria-label="Разделы UX-теста">
+      <button data-section="prototype" aria-pressed="true">Прототип</button>
+      <button data-section="method" aria-pressed="false">План теста</button>
+      <button data-section="logs" aria-pressed="false">Протокол</button>
+    </nav>
+    <span class="date">Учебный проект · 2026</span>
+  </header>
+  <main>
+    <section class="study" id="prototype">
+      <div class="explain">
+        <div class="kicker">UX-тест · подбор квартиры</div>
+        <h1>Какая квартира<br> исчезнет?</h1>
+        <div id="variants" role="group" aria-label="Версия интерфейса">
+          <button data-version="a" aria-pressed="true">А · Автозамена</button>
+          <button data-version="b" aria-pressed="false">Б · С выбором</button>
+        </div>
+        <p id="rule"></p>
+        <div class="goal"><b>Задание</b><p>Откройте сравнение квартир площадью <strong>41,2 м²</strong> и <strong>43,0 м²</strong>.</p></div>
+        <p id="pending" class="fine">Прототип для проверки гипотезы. Исследование с участниками ещё не проводилось.</p>
+        <button id="stop" hidden>Завершить без результата</button>
+      </div>
+      <div class="test-stage">
+        <div class="mock" id="mock" aria-label="Прототип выбора квартир"></div>
+        <div id="tools"><button id="again">Начать заново ↻</button><button data-section="logs">Мои попытки →</button></div>
+      </div>
+    </section>
+    <section id="method" hidden class="docs">
+      <div class="kicker">План исследования</div>
+      <h1>Как проверить замену</h1>
+      <p>Если дать человеку выбрать, какую квартиру убрать, он реже откроет сравнение с неверной парой. Проверю, оправдывает ли это дополнительное нажатие.</p>
+      <ol class="plan">
+        <li><div><h2>Кого пригласить</h2>
+          <p>Начну с пяти человек, которые недавно искали жильё и сравнивали квартиры на телефоне. Это пробные сессии, в которых важны причины затруднений.</p></div></li>
+        <li><div><h2>Что попросить</h2>
+          <p>«Вы выбираете квартиру. Перед вами три варианта. Откройте сравнение квартир площадью 41,2 и 43,0 м²». Дам человеку одну версию без подсказок. Порядок версий буду чередовать между участниками.</p>
+          <div class="trials"><a href="study.html?run=a" target="_blank" rel="noopener">Открыть версию А ↗</a><a href="study.html?run=b" target="_blank" rel="noopener">Открыть версию Б ↗</a></div>
+        </div></li>
+        <li><div><h2>Что наблюдать</h2>
+          <p>Сначала отмечу, открыл ли человек нужную пару с первого раза. Затем посмотрю на возвраты, повторные нажатия и время. В конце спрошу, что он ожидал увидеть при выборе третьей квартиры.</p></div></li>
+        <li><div><h2>Как принять решение</h2>
+          <p>Если в версии А участники теряют нужную квартиру, а в Б понимают выбор замены, проверю Б на новой паре квартир. Если затруднения повторятся, попробую показать обе выбранные квартиры внизу экрана и дать возможность убрать любую.</p></div></li>
+      </ol>
+    </section>
+    <section id="logs" hidden class="docs">
+      <div class="kicker">Данные этой вкладки</div>
+      <h1>Протокол попыток</h1>
+      <p>Здесь видны только ваши завершённые попытки. Время считается с первого действия в прототипе. После перезагрузки записи исчезнут. На сервер ничего не отправляется.</p>
+      <div id="entries"></div>
+      <div class="trials">
+        <button data-section="prototype">К прототипу</button>
+        <button data-export hidden>Скачать CSV ↓</button>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status" class="sr"></div>
+</body></html>

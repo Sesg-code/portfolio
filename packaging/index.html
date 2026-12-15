@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Виток — этикетка и упаковка</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vitok.css">
+  <script defer src="vitok.js"></script>
+</head>
+<body>
+  <header>
+    <a class="word" href="#product" aria-label="Виток, к продукту"></a>
+    <nav aria-label="Разделы проекта">
+      <a href="#product">Продукт</a>
+      <a href="#label">Этикетка</a>
+      <a href="#carton">Коробка</a>
+    </nav>
+    <span class="year">Концепт упаковки · 2026</span>
+  </header>
+  <main>
+    <article id="product">
+      <div class="photo"><img src="../assets/vitok.png" width="1536" height="1024" alt="Мыло для рук «Виток». Янтарный флакон с оранжевой этикеткой и коробка того же цвета."></div>
+      <div class="story">
+        <div class="intro">
+          <div class="eyebrow"><i></i>Мыло для рук · 300 мл</div>
+          <h1>Инжир <br>и кедр</h1>
+          <p>Линии на упаковке напоминают и отпечаток пальца, и годовые кольца кедра. Этот рисунок связывает руки, аромат и название «Виток».</p>
+          <p>На флаконе овал вытянут в ширину. На высокой коробке он повёрнут вверх, чтобы заполнить лицевую грань.</p>
+        </div>
+        <div class="foot">
+          <a class="next" href="#label">Развернуть этикетку <span>↗</span></a>
+          <small>Авторский концепт · визуализация с ИИ</small>
+        </div>
+      </div>
+    </article>
+    <article id="layout" hidden>
+      <div class="board">
+        <div id="art"></div>
+        <div class="tools">
+          <label><input id="guides" type="checkbox" checked> Разметка</label>
+          <button id="enlarge">Увеличить ↗</button>
+        </div>
+      </div>
+      <div class="story">
+        <div class="intro">
+          <div class="eyebrow" id="size"></div>
+          <h1 id="name"></h1>
+          <p id="description"></p>
+          <div id="legend"></div>
+        </div>
+        <div class="foot">
+          <a id="download" class="next" download>Скачать SVG <span>↓</span></a>
+          <small>Размеры условные. Для печати нужны чертёж производителя и согласованный текст маркировки.</small>
+        </div>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Просмотр макета">
+    <div class="zoom-tools">
+      <button id="out" aria-label="Уменьшить">−</button><output>100%</output><button id="in" aria-label="Увеличить">+</button>
+      <button id="close">Закрыть</button>
+    </div>
+    <div class="viewport"><div id="large"></div></div>
+  </dialog>
+</body>
+</html>

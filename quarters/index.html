@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Тихие кварталы — дизайн-система подбора квартир</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="kit.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="42" height="39" fill="currentColor" aria-hidden="true">
+        <path d="M1 36V12l10-6v30zm14 0V7l10-6v35zm14 0V20l10-6v22z"/>
+        <circle cx="34.5" cy="6.5" r="4.5" fill="#ffca48"/>
+      </svg>
+      тихие кварталы
+    </div>
+    <nav aria-label="Разделы дизайн-системы">
+      <button data-view="demo" aria-pressed="true">Сценарии</button>
+      <button data-view="parts" aria-pressed="false">Компоненты</button>
+      <button data-view="base" aria-pressed="false">Основы</button>
+    </nav>
+    <span class="date">Авторский концепт · 2026</span>
+  </header>
+  <main>
+    <section id="demo" class="demo">
+      <div class="notes">
+        <div class="kicker">Дизайн-система</div>
+        <h1>Одна карточка, <br>три сценария</h1>
+        <div class="steps" role="group" aria-label="Сценарий приложения">
+          <button data-step="0"><b>01</b><span>Подбор квартиры<small>Выберите две квартиры. Карточка показывает планировку, этаж и цену.</small></span></button>
+          <button data-step="1"><b>02</b><span>Сравнение<small>Сравните квартиры по строкам и выберите, какую посмотреть.</small></span></button>
+          <button data-step="2"><b>03</b><span>Запись на просмотр<small>Выберите время. Если квартиру займут, замените её, сохранив день и время.</small></span></button>
+        </div>
+        <button id="incident" class="incident"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h4c6 0 5 14 11 14h3m-3-3 3 3-3 3M3 19h4c2 0 3-2 4-4.5M14 8c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span>Что, если квартиру забронировали?</span></button>
+      </div>
+      <div class="stage">
+        <div id="city" aria-hidden="true"></div>
+        <div id="mock" class="mock" aria-label="Интерактивный прототип"></div>
+        <div class="caption"><span>Демо · данные вымышлены</span><button data-reset>Начать заново ↻</button></div>
+      </div>
+    </section>
+    <section id="parts" hidden class="docs">
+      <div class="kicker">Компоненты</div>
+      <h1>Состояния карточки</h1>
+      <p>В подборке можно нажать на всю карточку. В сравнении площадь и этаж переезжают в отдельные строки. При записи карточка напоминает, какую квартиру вы выбрали.</p>
+      <div id="variants"></div>
+    </section>
+    <section id="base" hidden class="docs">
+      <div class="kicker">Основы</div>
+      <h1>Визуальный язык</h1>
+      <p>Взял за основу три экрана «Тихих кварталов». Сохранил сиреневый фон, крупную цену и жёлтый акцент. Для текста и действий выбрал контрастные оттенки.</p>
+      <div class="swatches" id="swatches"></div>
+      <div class="foundations">
+        <section><h2>Типографика</h2><p>Onest · заголовки, цены и подписи</p>
+          <div class="sample"><strong style="font-size:23px">Подбор квартиры</strong><small>23 / 28 · 700</small></div>
+          <div class="sample"><strong style="font-size:17px;color:var(--primary)">5,6 млн ₽</strong><small>17 / 22 · 700</small></div>
+          <div class="sample"><span style="font-size:13px">Этаж 5 из 14</span><small>13 / 18 · 450</small></div>
+        </section>
+        <section><h2>Интервалы</h2><p>Шаг 4 px · от иконки до края экрана</p>
+          <div class="sample"><span>Внутри текста</span><i style="width:4px"></i><small>4 px</small></div>
+          <div class="sample"><span>Между карточками</span><i style="width:12px"></i><small>12 px</small></div>
+          <div class="sample"><span>Поля экрана</span><i style="width:20px"></i><small>20 px</small></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status" class="sr"></div>
+  <script src="flats.js"></script>
+  <script src="kit.js"></script>
+</body>
+</html>
