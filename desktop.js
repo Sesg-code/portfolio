@@ -923,7 +923,10 @@ function syncPhone() {
     if (desktop.dataset.phone === "home") setupFeatured();
   } else delete desktop.dataset.phone;
   dock.setAttribute("aria-label", phoneView.matches ? "Приложения" : "Панель окон");
-  desktop.querySelector(".wall-type").inert = !!active || phoneView.matches;
+  desktop.querySelector(".wall-type").inert = !!active;
+  const mark = desktop.querySelector(".monogram");
+  mark.inert = phoneView.matches;
+  mark.setAttribute("aria-hidden", String(phoneView.matches));
   document.querySelector(".skip").href = phoneView.matches && desktop.dataset.phone !== "home" ? "#home" : "#dock";
 }
 
