@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Quiet Quarters — a design system for apartment search</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../quarters/kit.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="42" height="39" fill="currentColor" aria-hidden="true">
+        <path d="M1 36V12l10-6v30zm14 0V7l10-6v35zm14 0V20l10-6v22z"/>
+        <circle cx="34.5" cy="6.5" r="4.5" fill="#ffca48"/>
+      </svg>
+      quiet quarters
+    </div>
+    <nav aria-label="Design system sections">
+      <button data-view="demo" aria-pressed="true">Flows</button>
+      <button data-view="parts" aria-pressed="false">Components</button>
+      <button data-view="base" aria-pressed="false">Foundations</button>
+    </nav>
+    <span class="date">Personal concept · 2026</span>
+  </header>
+  <main>
+    <section id="demo" class="demo">
+      <div class="notes">
+        <div class="kicker">Design system</div>
+        <h1>One card, <br>three flows</h1>
+        <div class="steps" role="group" aria-label="App flow">
+          <button data-step="0"><b>01</b><span>Find an apartment<small>Choose two apartments. Each card shows the layout, floor and price.</small></span></button>
+          <button data-step="1"><b>02</b><span>Compare<small>Compare the apartments row by row and pick one to visit.</small></span></button>
+          <button data-step="2"><b>03</b><span>Book a viewing<small>Choose a time. If the apartment is taken, switch to another and keep your slot.</small></span></button>
+        </div>
+        <button id="incident" class="incident"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h4c6 0 5 14 11 14h3m-3-3 3 3-3 3M3 19h4c2 0 3-2 4-4.5M14 8c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span>What if it’s already taken?</span></button>
+      </div>
+      <div class="stage">
+        <div id="city" aria-hidden="true"></div>
+        <div id="mock" class="mock" aria-label="Interactive prototype"></div>
+        <div class="caption"><span>Demo · fictional data</span><button data-reset>Start over ↻</button></div>
+      </div>
+    </section>
+    <section id="parts" hidden class="docs">
+      <div class="kicker">Components</div>
+      <h1>Card states</h1>
+      <p>In search, the entire card is tappable. In comparison, area and floor move into their own rows. During booking, the card reminds you which apartment you chose.</p>
+      <div id="variants"></div>
+    </section>
+    <section id="base" hidden class="docs">
+      <div class="kicker">Foundations</div>
+      <h1>Visual language</h1>
+      <p>I started with three Quiet Quarters screens. I kept the lilac background, prominent price and yellow accent, and chose higher-contrast colours for text and actions.</p>
+      <div class="swatches" id="swatches"></div>
+      <div class="foundations">
+        <section><h2>Typography</h2><p>Onest · headings, prices and captions</p>
+          <div class="sample"><strong style="font-size:23px">Find an apartment</strong><small>23 / 28 · 700</small></div>
+          <div class="sample"><strong style="font-size:17px;color:var(--primary)">₽5.6m</strong><small>17 / 22 · 700</small></div>
+          <div class="sample"><span style="font-size:13px">Floor 5 of 14</span><small>13 / 18 · 450</small></div>
+        </section>
+        <section><h2>Spacing</h2><p>4 px increments · from icon to screen edge</p>
+          <div class="sample"><span>Within text</span><i style="width:4px"></i><small>4 px</small></div>
+          <div class="sample"><span>Between cards</span><i style="width:12px"></i><small>12 px</small></div>
+          <div class="sample"><span>Screen margins</span><i style="width:20px"></i><small>20 px</small></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status" class="sr"></div>
+  <script src="flats.js"></script>
+  <script src="kit.js"></script>
+</body>
+</html>

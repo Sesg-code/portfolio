@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smena 01 · luch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e5e0d7">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Onest;src:url('../../smena/onest-latin.woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url('../../smena/onest-cyrillic.woff2');font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+2116}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{--paper:#f9f8f4;--ink:#191a18;--orange:#f04312;--line:#191a1835;background:#ded9d1;font:16px/1.35 Onest,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body.night{--ink:#fffcf5;--paper:#181616;--orange:#ff7447;--line:#fff5e551;background:#41312e}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4067ff;outline-offset:4px}
+button{transition:background .22s,transform .2s,color .2s}
+button:active{transform:scale(.97)}
+svg{width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.frame{--pad:clamp(34px,6.1vw,122px);position:relative;isolation:isolate;min-height:max(590px,100svh);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(25px,4.1vh,62px) var(--pad) clamp(36px,6.5vh,84px);overflow:hidden;transition:color .45s}
+.photo{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.light,.photo img,.photo:after{position:absolute;inset:0;width:100%;height:100%}
+.photo img{object-fit:cover;object-position:70% 50%}
+.photo .lit{opacity:var(--lit,.94)}
+.light{opacity:0;transition:opacity .72s cubic-bezier(.45,0,.2,1)}
+.night .light{opacity:1}
+.photo:after{content:"";background:linear-gradient(90deg,rgba(26,16,14,.58),rgba(30,18,14,.35) 36%,transparent 60%),linear-gradient(0deg,#1d120e88,transparent 16%,transparent 83%,#190e0938);opacity:0;transition:opacity .58s}
+.night .photo:after{opacity:1}
+.mode-note{display:none}header,nav,.brand,.row,.cta,.dock,.switch,.adjust,.temp,.toplink{display:flex;align-items:center}
+header{justify-content:space-between}
+.brand{font-size:clamp(30px,3vw,48px);font-weight:780;line-height:1;letter-spacing:-.08em;gap:.22em;padding-bottom:.12em}
+.brand svg{height:.93em;width:.93em;margin-top:.17em;stroke:none;fill:var(--orange)}
+nav{gap:clamp(20px,3vw,60px)}
+.toplink{gap:.42em;min-height:44px;font-size:clamp(15px,1.15vw,22px);font-weight:500;letter-spacing:-.025em}
+.toplink svg{width:1em;transition:transform .23s}
+.toplink:hover svg{transform:translate(2px,-2px)}
+.intro{align-self:center;justify-self:start;position:relative;margin:0 0 1.8vh}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:clamp(11px,.88vw,16px);font-weight:620;letter-spacing:.115em;text-transform:uppercase}
+.eyebrow:before{content:'';display:block;width:.64em;height:.64em;border-radius:50%;background:var(--orange)}
+h1{font-size:clamp(68px,min(7.7vw,15vh),152px);font-weight:550;letter-spacing:-.062em;line-height:1.04;margin:.13em 0 .23em -.044em}
+h1 span{font-weight:405;letter-spacing:-.074em}
+.description{font-size:clamp(17px,1.48vw,31px);line-height:1.36;letter-spacing:-.029em}
+.row{margin-top:clamp(26px,4.5vh,64px);gap:clamp(20px,2.1vw,44px)}
+.cta{border-radius:100px;background:var(--ink);color:var(--paper);font-size:clamp(16px,1.19vw,22px);padding:0 1.55em;height:3.55em;font-weight:510;gap:1.5em;letter-spacing:-.017em;justify-content:center}
+.cta:hover{background:#e03b0f;color:white}
+.price{font-size:clamp(20px,1.7vw,35px);font-weight:510;letter-spacing:-.04em}
+.dock{gap:clamp(28px,3.8vw,64px);font-size:clamp(14px,1.08vw,20px);font-weight:510;letter-spacing:-.018em}
+.switch{border-radius:100px;padding:4px;background:#ffffff63;box-shadow:0 0 0 1px #fff5 inset}
+.night .switch{background:#1916154d;box-shadow:0 0 0 1px #ffffff42 inset}
+.switch button{display:inline-flex;align-items:center;justify-content:center;gap:.64em;padding:0 1.4em;height:3.25em;min-height:44px;border-radius:100px;font-weight:530;transition:background .35s,color .35s}
+.switch [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.switch button:hover:not([aria-pressed=true]){background:#ffffff30}
+.adjust{gap:14px}
+.adjust svg{width:1.5em;height:1.5em}
+.adjust input{appearance:none;-webkit-appearance:none;margin:0;width:clamp(104px,11vw,200px);height:44px;background:linear-gradient(to right,currentColor var(--pct),var(--line) var(--pct)) center / 100% 3px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:16px;width:16px;background:var(--ink);border-radius:50%;box-shadow:0 0 1px #0001}
+input[type=range]::-moz-range-thumb{height:16px;width:16px;background:var(--ink);border-radius:50%;border:0}
+output{min-width:3.2em;font-variant-numeric:tabular-nums}
+.temp{margin-left:auto;gap:.64em;letter-spacing:-.01em}
+.temp::before{content:'';height:.85em;width:.85em;background:#fff8e9;box-shadow:0 0 0 1px #15121214;border-radius:50%}
+.night .temp:before{background:#ffbb69;box-shadow:0 0 13px #f7a444}
+dialog{background:#faf9f5;color:#181917;--ink:#181917;--paper:white;border:0;padding:36px;border-radius:26px;width:min(456px,calc(100% - 32px));max-height:90svh;box-shadow:0 24px 96px #120e0a45}
+dialog::backdrop{background:#18100d63;backdrop-filter:blur(8px)}
+dialog h2{font-size:32px;line-height:1.15;letter-spacing:-.052em;font-weight:590;margin:16px 0}
+dialog p{letter-spacing:-.015em;line-height:1.48}
+dialog .close{position:absolute;right:17px;top:17px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0000000c}
+dialog small{font-size:13px;color:#68635e;display:block;line-height:1.4;margin-top:18px}
+dialog .cta{margin-top:20px;width:100%;height:54px}
+dialog .caption{font-size:13px;font-weight:580;text-transform:uppercase;letter-spacing:.06em;color:#68635e}
+dialog dl{display:grid;grid-template-columns:1fr auto;margin:14px 0 0}
+dialog :is(dt,dd){margin:0;padding:12px 0;border-top:1px solid #0002}
+dialog dd{text-align:right;font-weight:550}
+dialog label{margin:24px 0 8px;display:block;font-size:14px}
+dialog input{width:100%;border:1px solid #97928c;border-radius:12px;padding:14px;background:white;cursor:text}
+.dialog-error{color:#a72909;font-size:14px;margin-top:6px}
+.diagram{width:100%;height:auto;max-height:29svh;display:block;margin:auto}
+.diagram text{font:500 14px Onest;stroke:none;fill:currentColor}
+[hidden]{display:none!important}
+@media(min-aspect-ratio:2/1){.frame{min-height:max(49vw,100svh)}}
+@media(max-aspect-ratio:4/3) and (min-width:761px){.photo img{object-position:58% center}.frame{--pad:4.7vw}h1{font-size:7.7vw}.description{font-size:1.8vw}.night .photo:after{background:linear-gradient(90deg,#150c09b8,transparent 65%)}}
+@media(max-width:760px) and (max-aspect-ratio:6/5),(max-aspect-ratio:1/1){
+.frame{--pad:clamp(20px,5.4vw,48px);min-height:max(550px,100svh);padding:14px var(--pad) max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;background:#dfd9cf;transition:background-color .55s,color .4s}
+.night .frame{background:#261b17}
+.photo{container-type:size;height:min(78%,157vw);top:47%;transform:translateY(-50%);bottom:auto;mask-image:linear-gradient(0deg,transparent,#000 17%,#000 85%,transparent)}
+.photo img{height:100%;width:max(100%,166.6667cqh);left:min(0px,max(100% - 166.6667cqh,50% - 118.25cqh));object-fit:cover;object-position:100% center}
+
+.photo:after{background:linear-gradient(0deg,#130e0a80,transparent 39%,transparent 70%,#150e0bcf)}
+header{height:48px}
+.brand{font-size:31px}
+nav{gap:18px}
+.toplink{font-size:14px;gap:3px}
+.toplink svg{display:none}
+.intro{display:contents}
+h1,.eyebrow,.description{position:absolute}
+.eyebrow{display:none}
+h1{top:9.55%;font-size:min(14vw,8svh);margin:0;line-height:1;letter-spacing:-.068em;text-align:center;left:0;right:0}
+.description{display:none}
+.dock{position:absolute;left:var(--pad);right:var(--pad);bottom:15%;justify-content:space-between;gap:10px;font-size:14px}
+.switch{padding:3px;background:#fff9}
+.switch button{gap:7px;min-height:41px;padding:0 14px}
+.adjust{gap:7px}
+.adjust input{width:clamp(66px,18vw,135px)}
+.adjust svg{display:none}
+output{font-size:13px}
+.temp{display:none}
+.eyebrow{display:flex;top:calc(9.55% + min(14vw,8svh) + 10px);width:100%;justify-content:center;left:0;gap:6px;font-size:clamp(12px,3.55vw,16px);text-transform:none;letter-spacing:-.018em;font-weight:450}
+.eyebrow:before{display:none}.mode-note{display:inline}
+.row{justify-content:space-between;gap:12px;width:100%;margin:0 0 1.5vh;flex-direction:row-reverse}
+.price{font-size:clamp(18px,5.4vw,32px)}
+.cta{height:54px;gap:13px;padding:0 20px}
+}
+@media(max-width:370px){nav{gap:10px}.toplink{font-size:13px}.switch button{padding-inline:10px;gap:5px;font-size:13px}.row .cta{font-size:14px;padding-inline:16px}.dock{gap:4px}.adjust input{width:59px}}
+@media(max-height:550px) and (min-aspect-ratio:6/5){
+.frame{--pad:4vw;min-height:max(460px,100svh,49vw);padding-block:12px 20px}
+.brand{font-size:29px}h1{font-size:8vw}.description{font-size:clamp(13px,1.9vw,18px)}
+.row{gap:15px;margin-top:22px}.cta{font-size:14px;height:44px;gap:12px}.price{font-size:17px}
+.dock{font-size:13px}.switch button{min-height:39px;padding-inline:14px}
+.adjust{gap:8px}.adjust input{width:80px}.temp{font-size:12px}
+}
+@media(max-height:680px) and (orientation:portrait){
+.frame{padding-block:7px max(10px,env(safe-area-inset-bottom))}
+h1{top:60px;font-size:min(14vw,7.6svh)}
+.eyebrow{top:calc(68px + min(14vw,7.6svh));font-size:13px}
+.photo{height:68%;top:48%}
+.row{margin:0}.row .cta{height:48px}
+.dock{bottom:13%}
+}
+@media(min-aspect-ratio:6/5) and (max-height:460px){
+.frame{min-height:max(358px,100svh,46vw);padding-block:6px 12px}
+.photo img{object-position:70% 38%}
+.intro{margin:0}h1{font-size:min(8vw,15vh)}.description{font-size:15px}.row{margin-top:16px}
+}
+@media(min-aspect-ratio:19/10){.temp{margin-left:0}}
+@media(min-aspect-ratio:6/5) and (max-width:980px) and (max-height:550px){.temp{display:none}.eyebrow{gap:7px}.mode-note{display:inline}}
+/* A portfolio window leaves less space than a full browser tab. */
+@media(max-width:500px) and (max-height:550px){
+  .frame{min-height:max(394px,100svh);padding:4px 14px 9px}
+  header{height:40px}
+  .brand{font-size:26px}
+  h1{top:48px;font-size:clamp(28px,7.6svh,40px)}
+  .eyebrow{top:calc(52px + clamp(28px,7.6svh,40px));font-size:12px}
+  .photo{height:65%;top:47%}
+  .dock{left:14px;right:14px;bottom:62px}
+  .switch button{min-height:36px;height:36px}
+  .row .cta{height:43px}
+  dialog{padding:24px 20px}
+}
+@media(max-width:500px) and (max-height:393px){
+  .frame{min-height:max(292px,100svh);padding-bottom:7px}
+  header{height:34px}
+  .brand{font-size:23px}
+  h1{top:39px;font-size:clamp(23px,7.8svh,30px)}
+  .eyebrow,.description{display:none}
+  .photo{height:60%;top:46%}
+  .dock{bottom:51px}
+  .row .cta{height:38px}
+}
+@media(min-width:761px) and (min-height:551px) and (max-height:590px) and (min-aspect-ratio:6/5){
+  .frame{min-height:100svh;padding-block:21px 26px}
+}
+@media(prefers-reduced-motion:reduce){*,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4.2 4.2l2 2m11.6 11.6 2 2m0-15.6-2 2M6.2 17.8l-2 2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+</svg>
+<main class="frame">
+ <div class="photo" aria-hidden="true">
+  <img src="../../smena/dayoff2000.webp" alt=""><img src="../../smena/day2000.webp" class="lit" alt="">
+  <div class="light"><img src="../../smena/eveoff2000.webp" alt=""><img src="../../smena/eve2000.webp" class="lit" alt=""></div>
+ </div>
+ <header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1A19 19 0 0 0 20 39Z M22 1Q26 2 28 3V37Q26 38 22 39Z M30 4Q33 6 35 9V31Q33 34 30 36Z M37 12Q41 20 37 28Z"/></svg>luch</div>
+  <nav aria-label="Overview"><button class="toplink" data-dialog="details">Dimensions<svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="toplink" data-dialog="delivery">Delivery<svg aria-hidden="true"><use href="#arrow"/></svg></button></nav>
+ </header>
+ <section class="intro">
+  <p class="eyebrow">Desk lamp<span class="mode-note"></span></p>
+  <h1>Smena <span>01</span></h1>
+  <p class="description">Neutral light for daytime work.<br>Warm light for evening reading.</p>
+  <div class="row"><button class="cta" data-dialog="order">Pre-order <svg aria-hidden="true"><use href="#arrow"/></svg></button><span class="price">₽12,900</span></div>
+ </section>
+ <div class="dock">
+  <div class="switch" role="group" aria-label="Lighting mode">
+   <button id="day" aria-pressed="true"><svg aria-hidden="true"><use href="#sun"/></svg>Day</button>
+   <button id="evening" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 13.2A9.5 9.5 0 1 1 10.8 2.5a8.8 8.8 0 0 0 10.7 10.7Z"/></svg>Evening</button>
+  </div>
+  <label class="adjust"><svg aria-hidden="true"><use href="#sun"/></svg><input aria-label="Lamp brightness" id="brightness" type="range" min="0" max="100" value="85" step="5"><output for="brightness">85%</output></label>
+  <div class="temp" aria-live="polite">4,000 K</div>
+ </div>
+</main>
+<dialog id="details" aria-labelledby="dt">
+ <div class="caption">Smena 01</div><h2 id="dt">Dimensions</h2>
+ <svg role="img" aria-label="Height 42 cm, shade diameter 39 cm, base diameter 20 cm" class="diagram" viewBox="0 0 360 280">
+  <g stroke-width="1.75"><path d="M66 110Q66 39 163 39Q260 39 260 110V116H66Z M157 116V192H169V116 M153 192Q153 196 148 196H130Q113 196 113 213V249H213V213Q213 196 196 196H178Q173 196 173 192Z"/><circle cx="163" cy="222" r="9"/></g>
+  <g stroke-width="1" stroke="#938e88"><path d="M65 19V31M65 25H130M196 25H261M261 19V31M279 38H291M285 38V122M285 165V249M279 249H291M113 259V271M113 265H134M192 265H213M213 259V271"/></g>
+  <text x="163" y="29" text-anchor="middle">39 cm</text><text x="285" y="148" text-anchor="middle">42 cm</text><text x="163" y="270" text-anchor="middle">20 cm</text>
+ </svg>
+ <p>The base is 20 cm across. If you have a shelf above your desk, check the height and shade width.</p>
+ <dl><dt>Light</dt><dd>2,700 / 4,000 K</dd><dt>Finish</dt><dd>Enamel, steel</dd></dl>
+</dialog>
+<dialog id="delivery" aria-labelledby="dv">
+ <div class="caption">Smena 01</div><h2 id="dv">Delivery</h2>
+ <p>Leave your email to hear when sales open. Once your order is confirmed you can choose delivery and pay for your lamp.</p>
+ <dl><dt>Delivery options</dt><dd>Courier or collection</dd><dt>Upfront payment</dt><dd>₽0</dd></dl>
+ <small>Demo only. Price and shipping terms are illustrative.</small>
+ <button class="cta" data-dialog="order">Pre-order <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</dialog>
+<dialog id="order" aria-labelledby="od">
+ <div class="caption">Smena 01 · ₽12,900</div>
+ <form novalidate>
+  <h2 id="od">Pre-order</h2>
+  <p>We’ll email you when sales open. No payment is due today.</p>
+  <label for="mail">Email address</label>
+  <input id="mail" placeholder="name@example.com" type="email" autocomplete="off" required aria-describedby="hint">
+  <p id="hint" role="alert" class="dialog-error"></p>
+  <button class="cta" type="submit">Join the list <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <small>Demo only. Try a fictional address. Nothing is saved or sent.</small>
+ </form>
+ <div id="result" hidden><h2 tabindex="-1">You’re on the list</h2><p>This is the last step of the pre-order. The demo doesn’t send an email.</p><button class="cta" id="done">Back to lamp</button></div>
+</dialog>
+<script>
+const $=q=>document.querySelector(q);
+const level=$('#brightness'),email=$('#mail'),order=$('#order'),hint=$('#hint');
+function changeMode(night){
+ document.body.classList.toggle('night',night);
+ $('#day').setAttribute('aria-pressed',String(!night));
+ $('#evening').setAttribute('aria-pressed',String(night));
+ document.querySelector("meta[name=theme-color]").content=night?"#261b17":"#ded9d1";
+ brightness();
+}
+function brightness(){
+ const value=Number(level.value);
+ document.body.style.setProperty('--lit',value/100);
+ level.style.setProperty('--pct',value+'%');
+ $('output').textContent=value+'%';
+ level.setAttribute('aria-valuetext',value+' %');
+ $('.mode-note').textContent="· "+(value?(document.body.classList.contains('night')?'2,700 K':'4,000 K'):'off');$('.temp').textContent=value?(document.body.classList.contains('night')?'2,700 K':'4,000 K'):'Light off';
+}
+level.addEventListener('input',brightness);
+$('#evening').onclick=()=>changeMode(true);$('#day').onclick=()=>changeMode(false);brightness();
+for(const modal of document.querySelectorAll('dialog')){
+ const c=document.createElement('button');c.type='button';c.className='close';c.setAttribute('aria-label','Close');
+ c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>';
+ c.onclick=()=>modal.close();modal.prepend(c);
+ modal.onclick=(e)=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)modal.close()};
+}
+for(const btn of document.querySelectorAll('[data-dialog]')){
+ btn.onclick=()=>{btn.closest('dialog')?.close();const d=document.getElementById(btn.dataset.dialog);d.showModal();if(d===order)email.focus()};
+}
+function error(msg){email.setAttribute('aria-invalid',String(!!msg));hint.textContent=msg;}
+email.oninput=()=>error('');
+$('form').onsubmit=(e)=>{
+ e.preventDefault();
+ if(!email.validity.valid||!/^.+@.+\..+$/.test(email.value)){
+ error(email.value?'Check your address. Try name@example.com':'Enter your email address.');email.focus();return;}
+ email.value='';$('form').hidden=true;$('#result').hidden=false;$('#result h2').focus();
+};
+$('#done').onclick=()=>order.close();
+order.onclose=()=>{error('');email.value='';$('form').hidden=false;$('#result').hidden=true};
+</script>
+</body></html>

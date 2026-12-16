@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Quiet Quarters — apartment selection usability test</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../quarters/kit.css">
+  <link rel="stylesheet" href="../../quarters/study.css">
+  <script defer src="flats.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="42" height="39" fill="currentColor" aria-hidden="true">
+        <path d="M1 36V12l10-6v30zm14 0V7l10-6v35zm14 0V20l10-6v22z"/>
+        <circle cx="34.5" cy="6.5" r="4.5" fill="#ffca48"/>
+      </svg>
+      quiet quarters
+    </div>
+    <nav aria-label="Usability test sections">
+      <button data-section="prototype" aria-pressed="true">Prototype</button>
+      <button data-section="method" aria-pressed="false">Test plan</button>
+      <button data-section="logs" aria-pressed="false">Session log</button>
+    </nav>
+    <span class="date">Practice project · 2026</span>
+  </header>
+  <main>
+    <section class="study" id="prototype">
+      <div class="explain">
+        <div class="kicker">Usability test · apartment search</div>
+        <h1>Which apartment<br> disappears?</h1>
+        <div id="variants" role="group" aria-label="Interface version">
+          <button data-version="a" aria-pressed="true">A · Automatic</button>
+          <button data-version="b" aria-pressed="false">B · Choose</button>
+        </div>
+        <p id="rule"></p>
+        <div class="goal"><b>Task</b><p>Compare the apartments measuring <strong>41.2 m²</strong> and <strong>43.0 m²</strong>.</p></div>
+        <p id="pending" class="fine">A prototype to test a hypothesis. No participant sessions have been conducted yet.</p>
+        <button id="stop" hidden>End without a result</button>
+      </div>
+      <div class="test-stage">
+        <div class="mock" id="mock" aria-label="Apartment selection prototype"></div>
+        <div id="tools"><button id="again">Start over ↻</button><button data-section="logs">My attempts →</button></div>
+      </div>
+    </section>
+    <section id="method" hidden class="docs">
+      <div class="kicker">Research plan</div>
+      <h1>Testing the replacement step</h1>
+      <p>I expect fewer people to compare the wrong pair if they can choose which apartment to remove. I’ll test whether the improvement is worth an extra tap.</p>
+      <ol class="plan">
+        <li><div><h2>Who to invite</h2>
+          <p>I’ll start with five people who recently searched for a home and compared apartments on a phone. In these pilot sessions I want to understand where people struggle and why.</p></div></li>
+        <li><div><h2>What to ask</h2>
+          <p>“You’re looking for an apartment. Here are three options. Compare the 41.2 and 43.0 m² apartments.” Each participant gets one version without hints. I’ll alternate versions between participants.</p>
+          <div class="trials"><a href="study.html?run=a" target="_blank" rel="noopener">Try version A ↗</a><a href="study.html?run=b" target="_blank" rel="noopener">Try version B ↗</a></div>
+        </div></li>
+        <li><div><h2>What to observe</h2>
+          <p>First I’ll record whether the participant compared the right pair on the first try. Then I’ll look at backtracking, repeated taps and time. Finally I’ll ask what they expected when they selected a third apartment.</p></div></li>
+        <li><div><h2>How to decide</h2>
+          <p>If people lose an apartment in A but understand the choice in B, I’ll test B with another pair. If they still struggle, I’ll show both selected apartments at the bottom of the screen and let them remove either one.</p></div></li>
+      </ol>
+    </section>
+    <section id="logs" hidden class="docs">
+      <div class="kicker">This tab only</div>
+      <h1>Attempt log</h1>
+      <p>Only your completed attempts appear here. Timing starts with the first interaction. Reloading clears the log. Nothing is sent to a server.</p>
+      <div id="entries"></div>
+      <div class="trials">
+        <button data-section="prototype">Back to prototype</button>
+        <button data-export hidden>Download CSV ↓</button>
+      </div>
+    </section>
+  </main>
+  <div id="status" role="status" class="sr"></div>
+</body></html>

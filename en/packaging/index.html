@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitok — label and packaging</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packaging/vitok.css">
+  <script defer src="vitok.js"></script>
+</head>
+<body>
+  <header>
+    <a class="word" href="#product" aria-label="Vitok, back to product"></a>
+    <nav aria-label="Project sections">
+      <a href="#product">Product</a>
+      <a href="#label">Label</a>
+      <a href="#carton">Carton</a>
+    </nav>
+    <span class="year">Packaging concept · 2026</span>
+  </header>
+  <main>
+    <article id="product">
+      <div class="photo"><img src="../../assets/vitok.png" width="1536" height="1024" alt="Vitok hand soap. An amber bottle with an orange label and matching carton."></div>
+      <div class="story">
+        <div class="intro">
+          <div class="eyebrow"><i></i>Hand soap · 300 ml</div>
+          <h1>Fig <br>& cedar</h1>
+          <p>The lines recall both a fingerprint and the growth rings of a cedar tree, connecting the scent and the hands with the name Vitok, Russian for a turn of a spiral.</p>
+          <p>The oval runs horizontally on the bottle. On the tall carton it turns upright to fill the front panel.</p>
+        </div>
+        <div class="foot">
+          <a class="next" href="#label">Unwrap the label <span>↗</span></a>
+          <small>Personal concept · AI-assisted visualisation</small>
+        </div>
+      </div>
+    </article>
+    <article id="layout" hidden>
+      <div class="board">
+        <div id="art"></div>
+        <div class="tools">
+          <label><input id="guides" type="checkbox" checked> Guides</label>
+          <button id="enlarge">Enlarge ↗</button>
+        </div>
+      </div>
+      <div class="story">
+        <div class="intro">
+          <div class="eyebrow" id="size"></div>
+          <h1 id="name"></h1>
+          <p id="description"></p>
+          <div id="legend"></div>
+        </div>
+        <div class="foot">
+          <a id="download" class="next" download>Download SVG <span>↓</span></a>
+          <small>Dimensions are illustrative. Production requires the manufacturer’s dieline and approved label copy.</small>
+        </div>
+      </div>
+    </article>
+  </main>
+  <dialog aria-label="Artwork preview">
+    <div class="zoom-tools">
+      <button id="out" aria-label="Zoom out">−</button><output>100%</output><button id="in" aria-label="Zoom in">+</button>
+      <button id="close">Close</button>
+    </div>
+    <div class="viewport"><div id="large"></div></div>
+  </dialog>
+</body>
+</html>

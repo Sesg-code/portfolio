@@ -1,5 +1,11 @@
 "use strict";
 
+// Smena previews are screenshots of the localised prototype.
+function asset(file) {
+  const localPreview = document.documentElement.lang === "en" && file.startsWith("smena-");
+  return (localPreview ? "smena/" : "assets/") + file;
+}
+
 const drive = {
   archive: "https://drive.google.com/drive/folders/1GD7richAuVzquZEyoKCftZpjn0hucLtD",
   piermont: "https://drive.google.com/drive/folders/1JPRvVuV0tZ7Y-0Tm8hJKCE-KzDk681cR",
@@ -439,14 +445,14 @@ function selectTab(panel, index, focus = true) {
 function cover(project, detailed = false) {
   if (project.id === "logos") return `<img src="${logoCoverURL}" alt="">`;
   if (detailed && project.video) {
-    return `<video controls playsinline preload="none" poster="assets/${project.image}" aria-label="${project.title} · ${project.short || project.type}" src="assets/${project.video}"></video>`;
+    return `<video controls playsinline preload="none" poster="${asset(project.image)}" aria-label="${project.title} · ${project.short || project.type}" src="assets/${project.video}"></video>`;
   }
   if (project.id === "quarters") {
     return screens.slice(0, detailed ? 3 : 2).map(([name, description]) =>
       `<img src="assets/quarters-${name}.webp" alt="${detailed ? description : ""}">`
     ).join("");
   }
-  return `<img src="assets/${project.image}" alt="${detailed ? project.alt : ""}">`;
+  return `<img src="${asset(project.image)}" alt="${detailed ? project.alt : ""}">`;
 }
 
 function thumbnail(project) {
@@ -512,7 +518,7 @@ const photos = projects.flatMap(({ id, title, year, collection, alt, image }) =>
     ({ ...photo(`assets/${file}.webp`, `${title} · ${caption}`), tab })));
   if (id === "quarters") return screens.map(([name, description]) =>
     photo(`assets/quarters-${name}.webp`, `${title} · ${description}`));
-  return [photo(id === "logos" ? logoCoverURL : `assets/${image}`, alt)];
+  return [photo(id === "logos" ? logoCoverURL : asset(image), alt)];
 });
 
 function galleryPage() {
@@ -794,10 +800,11 @@ function resumePage() {
         <p class="eyebrow">Графический дизайнер</p>
         <h2>Альфрэд Еникеев</h2>
       </div>
-      <div class="resume-actions"><button type="button" class="action-link" data-action="print">${icon("file")} Сохранить в PDF</button></div>
+      <div class="resume-actions"><a class="action-link" href="Alfred-Enikeev-CV-${document.documentElement.lang.toUpperCase()}.pdf" download>${icon("file")} Сохранить в PDF</a></div>
       <div class="resume-contacts">
         <a href="mailto:${mail}">${mail}</a>
         <a href="${telegram}" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://sesg-code.github.io/portfolio/?lang=ru" target="_blank" rel="noopener">Портфолио</a>
         <a href="${drive.archive}" target="_blank" rel="noopener">Архив на Google Диске ${icon("arrow")}</a>
       </div>
     </header>
@@ -899,7 +906,7 @@ function setupFeatured() {
   const picks = ["packaging", "landing", "piermont", "uncovered"].map(id => projectById.get(id));
   strip.innerHTML = picks.map(({id, image, title, short}) => `
     <button type="button" class="feature" data-open="${id}">
-      <img src="assets/${image}" alt="" draggable="false">
+      <img src="${asset(image)}" alt="" draggable="false">
       <span><strong>${title}</strong>${short}</span>
     </button>`).join("");
   const dots = dock.querySelector(".featured-dots");
@@ -1229,7 +1236,6 @@ document.addEventListener("click", (event) => {
   if (button.matches('[role="tab"]')) selectTab(panel, Number(button.dataset.tab));
   if (action === "minimize" || action === "close") hideWindow(panel, action === "close");
   if (action === "maximize") toggleMaximize(panel);
-  if (action === "print") window.print();
   if (action === "bookmark") {
     const preview = panel.querySelector(".pb-preview");
     const sheet = preview.querySelector(".pb-desk");
